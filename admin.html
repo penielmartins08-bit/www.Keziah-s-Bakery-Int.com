@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bakery Admin Panel</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🧁 Admin Dashboard</h1>
+    <nav><a href="index.html">Back to Shop</a></nav>
+  </header>
+
+  <main>
+    <h2>Orders Overview</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Customer</th>
+          <th>Address</th>
+          <th>Location</th>
+          <th>Items</th>
+        </tr>
+      </thead>
+      <tbody id="order-table"></tbody>
+    </table>
+  </main>
+
+  <footer>
+    <p>© 2025 Sweet Treats Bakery</p>
+  </footer>
+
+  <script>
+    // Load orders from localStorage
+    const orders = JSON.parse(localStorage.getItem('orders')) || [];
+    const table = document.getElementById('order-table');
+
+    if (orders.length === 0) {
+      table.innerHTML = '<tr><td colspan="4">No orders yet.</td></tr>';
+    } else {
+      orders.forEach(order => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${order.name}</td>
+          <td>${order.address}</td>
+          <td>${order.location}</td>
+          <td>${order.items.map(i => `${i.name} x${i.qty}`).join(', ')}</td>
+        `;
+        table.appendChild(row);
+      });
+    }
+  </script>
+</body>
+</html>
